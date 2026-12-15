@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+build/
+*.log
+.env
+.env.*
+.DS_Store
+
+# Keep only README.md among markdown files
+*.md
+!README.md
