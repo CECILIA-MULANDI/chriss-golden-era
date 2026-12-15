@@ -2541,13 +2541,42 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        /* 2. Portrait Tap/Upload & Local Preview Persistence */
+        /* 2. Portrait Tap/Upload & Cross-Device Persistence (Upstash Redis + Local Fallback) */
         const PORTRAIT_STORAGE_KEY = 'her_golden_era_portrait_v3';
         const portraitTriggerBtn = document.getElementById('portraitTriggerBtn');
         const portraitSecondaryBtn = document.getElementById('portraitSecondaryBtn');
         const portraitFileInput = document.getElementById('portraitFileInput');
         const chrissPortraitImg = document.getElementById('chrissPortraitImg');
         const chrissPortraitFallback = document.getElementById('chrissPortraitFallback');
+
+        function compressImageToDataUrl(file, maxDim = 760, quality = 0.78) {
+          return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                const w = Math.round(img.width * scale);
+                const h = Math.round(img.height * scale);
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                  ctx.drawImage(img, 0, 0, w, h);
+                  try {
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                    return;
+                  } catch (err) { /* fallback */ }
+                }
+                resolve(ev.target.result);
+              };
+              img.onerror = () => resolve(ev.target.result);
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
 
         function applyPortrait(src) {
           if (!src || !chrissPortraitImg || !chrissPortraitFallback) return;
@@ -2559,6 +2588,16 @@
         const savedPortrait = safeStorage.get(PORTRAIT_STORAGE_KEY);
         if (savedPortrait) applyPortrait(savedPortrait);
 
+        // Hydrate shared portrait from server so every phone sees Chriss's portrait
+        fetch('/api/portrait', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.configured && data.src) {
+              applyPortrait(data.src);
+            }
+          })
+          .catch(() => { /* keep local fallback */ });
+
         function openPortraitPicker() {
           if (portraitFileInput) portraitFileInput.click();
         }
@@ -2566,19 +2605,28 @@
         if (portraitSecondaryBtn) portraitSecondaryBtn.addEventListener('click', openPortraitPicker);
 
         if (portraitFileInput) {
-          portraitFileInput.addEventListener('change', (e) => {
+          portraitFileInput.addEventListener('change', async (e) => {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (ev) {
-              const dataUrl = ev.target && ev.target.result;
-              if (typeof dataUrl === 'string') {
-                applyPortrait(dataUrl);
-                safeStorage.set(PORTRAIT_STORAGE_KEY, dataUrl);
+            const dataUrl = await compressImageToDataUrl(file, 640, 0.8);
+            if (typeof dataUrl === 'string') {
+              applyPortrait(dataUrl);
+              safeStorage.set(PORTRAIT_STORAGE_KEY, dataUrl);
+              try {
+                const res = await fetch('/api/portrait', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ src: dataUrl }),
+                });
+                if (res.ok) {
+                  showStatusMessage("Chriss's portrait saved for all guests!");
+                } else {
+                  showStatusMessage("Chriss's portrait set inside the Golden Halo!");
+                }
+              } catch {
                 showStatusMessage("Chriss's portrait set inside the Golden Halo!");
               }
-            };
-            reader.readAsDataURL(file);
+            }
           });
         }
 
@@ -3091,7 +3139,8 @@
           activeLightboxIndex = (index + galleryItems.length) % galleryItems.length;
           const item = galleryItems[activeLightboxIndex];
           lightboxImage.src = item.src;
-          lightboxCaption.textContent = item.title ? `${item.title} — ${item.caption}` : item.caption;
+          const cleanCap = item.caption && !/^photo[\s_-]*\d/i.test(item.caption) ? item.caption : '';
+          lightboxCaption.textContent = cleanCap ? `${item.title || ''} — ${cleanCap}` : (item.title || '');
           galleryLightbox.classList.remove('hidden');
         }
 
@@ -3154,7 +3203,10 @@
             stageActiveTitle.textContent = activeItem.title || `Scene ${toRoman(currentStageIndex + 1)} · Chriss`;
           }
           if (stageActiveCaption) {
-            stageActiveCaption.textContent = activeItem.caption || '';
+            const cleanCaption =
+              activeItem.caption && !/^photo[\s_-]*\d/i.test(activeItem.caption) ? activeItem.caption : '';
+            stageActiveCaption.textContent = cleanCaption;
+            stageActiveCaption.classList.toggle('hidden', !cleanCaption);
           }
 
           if (stageDots) {
@@ -3339,34 +3391,21 @@
         syncAutoRevolveUI();
         startAutoRevolve();
 
-        function compressImageToDataUrl(file, maxDim = 900) {
-          return new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-              const img = new Image();
-              img.onload = () => {
-                const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-                const w = Math.round(img.width * scale);
-                const h = Math.round(img.height * scale);
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                if (ctx) {
-                  ctx.drawImage(img, 0, 0, w, h);
-                  try {
-                    resolve(canvas.toDataURL('image/jpeg', 0.82));
-                    return;
-                  } catch (err) { /* fallback */ }
-                }
-                resolve(ev.target.result);
-              };
-              img.onerror = () => resolve(ev.target.result);
-              img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-          });
-        }
+        // Hydrate shared gallery photos from Upstash Redis so every phone sees Chriss's photos
+        let usingRemoteGallery = false;
+        fetch('/api/gallery', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.configured) {
+              usingRemoteGallery = true;
+              if (Array.isArray(data.photos) && data.photos.length) {
+                galleryItems = [...CHRISS_STATIC_PHOTOS, ...data.photos];
+                currentStageIndex = 0;
+                renderGallery();
+              }
+            }
+          })
+          .catch(() => { /* keep local fallback */ });
 
         async function uploadToConfiguredCloudIfEnabled(file) {
           if (
@@ -3413,11 +3452,15 @@
           if (!files.length) return;
 
           // Replace placeholder playbill cards once real photos of Chriss are added
-          const hasOnlyDefaults = !CHRISS_STATIC_PHOTOS.length && !savedChrissPhotos.length;
+          const hasOnlyDefaults =
+            galleryItems.length === defaultPlaybillFrames.length &&
+            galleryItems[0] &&
+            galleryItems[0].src === defaultPlaybillFrames[0].src;
           if (hasOnlyDefaults) {
             galleryItems = [];
           }
 
+          let savedRemoteCount = 0;
           for (const file of files) {
             let finalUrl = null;
             try {
@@ -3426,26 +3469,41 @@
               finalUrl = null;
             }
             if (!finalUrl) {
-              finalUrl = await compressImageToDataUrl(file);
+              finalUrl = await compressImageToDataUrl(file, 760, 0.78);
             }
-            const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+            const nextSceneNum = galleryItems.length + 1;
             const newItem = {
               src: finalUrl,
-              title: `Scene ${toRoman(savedChrissPhotos.length + 1)} · Chriss`,
-              caption: cleanName || 'Chriss — Her Golden Era',
+              title: `Scene ${toRoman(nextSceneNum)} · Chriss`,
+              caption: '',
             };
+
+            try {
+              const res = await fetch('/api/gallery', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ src: finalUrl, title: newItem.title }),
+              });
+              if (res.ok) {
+                usingRemoteGallery = true;
+                savedRemoteCount += 1;
+              }
+            } catch { /* fallback to local */ }
+
             savedChrissPhotos.unshift(newItem);
             galleryItems.unshift(newItem);
           }
 
-          safeStorage.set(CHRISS_GALLERY_STORAGE_KEY, JSON.stringify(savedChrissPhotos.slice(0, 12)));
+          if (!usingRemoteGallery) {
+            safeStorage.set(CHRISS_GALLERY_STORAGE_KEY, JSON.stringify(savedChrissPhotos.slice(0, 12)));
+          }
           currentStageIndex = 0;
           turntableAngle += 42;
           renderGallery();
           showStatusMessage(
-            files.length === 1
-              ? '1 photo of Chriss placed on the Golden Stage!'
-              : `${files.length} photos of Chriss placed on the Golden Stage!`
+            savedRemoteCount > 0
+              ? `${files.length} photo${files.length === 1 ? '' : 's'} saved to the Golden Stage for all guests!`
+              : `${files.length} photo${files.length === 1 ? '' : 's'} placed on the Golden Stage!`
           );
         }
 
