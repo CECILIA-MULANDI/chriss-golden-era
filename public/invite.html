@@ -4,10 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Her Golden Era: Celebrating Chriss</title>
+  <title>Chriss</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
 
   <!-- Open Graph Meta Tags for WhatsApp & Social Link Previews -->
-  <meta property="og:title" content="Her Golden Era: Celebrating Chriss" />
+  <meta property="og:title" content="Chriss" />
+  <meta property="og:image" content="/favicon.png" />
   <meta property="og:description"
     content="Big dreams chased, bold chapters written, and milestones made to look like art. Join us Saturday, Dec 19th, 2026 at 2:00 PM EAT at Sinaloa, Lavington, Nairobi." />
   <meta property="og:type" content="website" />
@@ -95,7 +98,7 @@
       position: fixed;
       top: 18px;
       bottom: 0;
-      width: clamp(18px, 6vw, 76px);
+      width: clamp(10px, 4.5vw, 68px);
       pointer-events: none;
       z-index: 35;
       will-change: transform;
@@ -108,13 +111,116 @@
     .parting-curtain-left {
       left: 0;
       border-right: 1px solid rgba(200, 150, 62, 0.35);
-      animation: curtainPartLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: curtainPartLeft 1.35s 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .parting-curtain-right {
       right: 0;
       border-left: 1px solid rgba(200, 150, 62, 0.35);
-      animation: curtainPartRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: curtainPartRight 1.35s 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Full-Screen Pure Broadway Velvet Curtain Reveal (Mobile & Desktop) */
+    #stageCurtainOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      background: transparent;
+      cursor: pointer;
+      opacity: 1;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #stageCurtainOverlay.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #stageCurtainOverlay.is-done {
+      display: none;
+    }
+
+    .reveal-curtain-left,
+    .reveal-curtain-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.8vw;
+      z-index: 2;
+      will-change: transform;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(229, 188, 106, 0.22) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, transparent 14%, transparent 82%, rgba(0, 0, 0, 0.72) 100%),
+        repeating-linear-gradient(90deg,
+          #140c03 0px,
+          #352209 11px,
+          #593a11 21px,
+          #2a1b07 31px,
+          #100902 42px);
+      box-shadow: inset 0 0 56px rgba(0, 0, 0, 0.78);
+    }
+
+    .reveal-curtain-left::after,
+    .reveal-curtain-right::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: repeating-linear-gradient(90deg,
+          #8F6622 0px,
+          #E5BC6A 6px,
+          #5c3d12 12px);
+      opacity: 0.75;
+    }
+
+    .reveal-curtain-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 2.5px solid rgba(229, 188, 106, 0.72);
+      box-shadow: 14px 0 44px rgba(0, 0, 0, 0.88), inset -18px 0 38px rgba(200, 150, 62, 0.16);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .reveal-curtain-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 2.5px solid rgba(229, 188, 106, 0.72);
+      box-shadow: -14px 0 44px rgba(0, 0, 0, 0.88), inset 18px 0 38px rgba(200, 150, 62, 0.16);
+      transform: translate3d(0, 0, 0);
+    }
+
+    #stageCurtainOverlay.is-opening .reveal-curtain-left {
+      animation: revealCurtainLeft 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #stageCurtainOverlay.is-opening .reveal-curtain-right {
+      animation: revealCurtainRight 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealCurtainLeft {
+      0% {
+        transform: translate3d(0, 0, 0) scaleX(1);
+      }
+
+      100% {
+        transform: translate3d(-104%, 0, 0) scaleX(0.86);
+      }
+    }
+
+    @keyframes revealCurtainRight {
+      0% {
+        transform: translate3d(0, 0, 0) scaleX(1);
+      }
+
+      100% {
+        transform: translate3d(104%, 0, 0) scaleX(0.86);
+      }
     }
 
     @keyframes curtainPartLeft {
@@ -579,6 +685,8 @@
 
       .parting-curtain-left,
       .parting-curtain-right,
+      .reveal-curtain-left,
+      .reveal-curtain-right,
       .overture-spotlight,
       .text-gold-foil,
       .halo-rotate,
@@ -1230,15 +1338,16 @@
   <!-- Full-Page Ambient Rising Golden Dust Motes & Stage Embers -->
   <div id="globalGoldMotes" class="fixed inset-0 pointer-events-none overflow-hidden z-[2]" aria-hidden="true"></div>
 
+  <!-- Full-Screen Pure Broadway Velvet Stage Curtain Reveal (Mobile & Desktop) -->
+  <div id="stageCurtainOverlay" role="button" tabindex="0" aria-label="Enter Chriss's Golden Era invitation">
+    <div class="reveal-curtain-left" aria-hidden="true"></div>
+    <div class="reveal-curtain-right" aria-hidden="true"></div>
+  </div>
+
   <!-- Decorative Parting Dark-Gold Stage Curtains & Valance -->
   <div class="curtain-valance" aria-hidden="true"></div>
-  <div class="parting-curtain-left hidden sm:block" aria-hidden="true"></div>
-  <div class="parting-curtain-right hidden sm:block" aria-hidden="true"></div>
-
-  <!-- Non-blocking Floating Status Banner (Replaces alert()) -->
-  <div id="statusToastBanner" role="status" aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 px-5 py-3 rounded-xl bg-charcoalElevated border border-gold/70 text-ivory text-xs sm:text-sm font-medium shadow-[0_12px_36px_rgba(0,0,0,0.9)] max-w-[92vw] text-center">
-  </div>
+  <div class="parting-curtain-left" aria-hidden="true"></div>
+  <div class="parting-curtain-right" aria-hidden="true"></div>
 
   <!-- Responsive Fixed Playbill Navigation (Mobile Drawer + Desktop Bar) -->
   <nav id="playbillNav" aria-label="Playbill Acts"
@@ -2282,36 +2391,39 @@
             </p>
           </div>
 
-          <form id="guestbookForm" class="rounded-xl bg-obsidian/90 border border-gold/30 p-4 sm:p-6 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label for="guestNameInput"
-                  class="block font-display text-[11px] tracking-[0.2em] uppercase text-gold mb-1.5">
-                  Your Name
-                </label>
-                <input type="text" id="guestNameInput" required maxlength="50"
-                  placeholder="e.g., Wanjiku, Tobi, Amina..."
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal border border-gold/25 text-sm text-ivory placeholder:text-ivoryMuted/55 focus:outline-none focus:border-gold" />
-              </div>
-
+          <form id="guestbookForm"
+            class="max-w-2xl mx-auto rounded-2xl bg-obsidian/90 border border-gold/35 p-5 sm:p-7 space-y-5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+            <div>
+              <label for="guestNameInput"
+                class="block font-display text-[11px] tracking-[0.22em] uppercase text-gold mb-2">
+                Your Name
+              </label>
+              <input type="text" id="guestNameInput" required maxlength="50"
+                placeholder="e.g., Wanjiku, Tobi, Amina..."
+                class="w-full px-4 py-3 rounded-xl bg-charcoal border border-gold/25 text-sm sm:text-base text-ivory placeholder:text-ivoryMuted/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 transition-colors" />
             </div>
 
             <div>
-              <label for="guestMessageInput"
-                class="block font-display text-[11px] tracking-[0.2em] uppercase text-gold mb-1.5">
-                Your Birthday Wish
-              </label>
+              <div class="flex items-center justify-between mb-2">
+                <label for="guestMessageInput"
+                  class="block font-display text-[11px] tracking-[0.22em] uppercase text-gold">
+                  Your Birthday Wish
+                </label>
+                <span id="guestMessageCounter" class="text-[11px] tracking-wider text-ivoryMuted/70 tabular-nums">
+                  0 / 320
+                </span>
+              </div>
               <textarea id="guestMessageInput" rows="3" required maxlength="320"
-                placeholder="Write your note for Chriss here..."
-                class="w-full px-3.5 py-2.5 rounded-lg bg-charcoal border border-gold/25 text-sm text-ivory placeholder:text-ivoryMuted/55 focus:outline-none focus:border-gold resize-none"></textarea>
+                placeholder="Write a birthday wish, favorite memory, or toast for Chriss..."
+                class="w-full px-4 py-3 rounded-xl bg-charcoal border border-gold/25 text-sm sm:text-base text-ivory placeholder:text-ivoryMuted/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 transition-colors resize-none"></textarea>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-              <span class="text-[11px] tracking-wider uppercase text-ivoryMuted">
-                Signed into Chriss’s Playbill Archive
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-gold/15">
+              <span class="text-[11px] tracking-[0.16em] uppercase text-ivoryMuted/80">
+                Saved to Chriss’s Playbill Archive
               </span>
               <button type="submit" id="submitNoteBtn"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-charcoalElevated border border-gold text-gold hover:bg-gold hover:text-obsidian font-display font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase transition-colors cursor-pointer">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold via-goldLight to-gold text-obsidian font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase hover:brightness-110 transition-all cursor-pointer shadow-[0_6px_20px_rgba(200,150,62,0.28)]">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
@@ -2321,7 +2433,19 @@
             </div>
           </form>
 
-          <div id="guestbookList" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5" aria-live="polite"></div>
+          <div id="guestbookHeader" class="hidden mt-8 mb-3 flex items-center justify-between gap-2 px-1">
+            <span id="guestbookCountLabel"
+              class="font-display text-xs tracking-[0.22em] uppercase text-gold"></span>
+            <span class="text-[11px] tracking-[0.16em] uppercase text-ivoryMuted/70">Newest First</span>
+          </div>
+
+          <div id="guestbookList" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-live="polite"></div>
+
+          <div id="guestbookMoreWrap" class="hidden mt-5 text-center">
+            <button type="button" id="guestbookMoreBtn"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-charcoalElevated border border-gold/45 text-gold hover:bg-gold hover:text-obsidian font-display text-xs tracking-[0.18em] uppercase transition-colors cursor-pointer">
+            </button>
+          </div>
         </div>
 
         <div class="mt-10 pt-7 border-t border-gold/20 text-center">
@@ -2430,18 +2554,8 @@
           .replace(/'/g, '&#39;');
       }
 
-      let statusTimer = null;
-      function showStatusMessage(msg) {
-        const banner = document.getElementById('statusToastBanner');
-        if (!banner) return;
-        banner.textContent = msg;
-        banner.classList.remove('opacity-0');
-        banner.classList.add('opacity-100');
-        if (statusTimer) clearTimeout(statusTimer);
-        statusTimer = setTimeout(() => {
-          banner.classList.remove('opacity-100');
-          banner.classList.add('opacity-0');
-        }, 3600);
+      function showStatusMessage() {
+        /* Floating bottom status popups disabled */
       }
 
       function initCelebrationPage() {
@@ -2578,11 +2692,23 @@
           });
         }
 
+        function updateTabFavicon(src) {
+          if (!src) return;
+          let link = document.getElementById('dynamicFavicon') || document.querySelector("link[rel~='icon']");
+          if (!link) {
+            link = document.createElement('link');
+            link.rel = 'icon';
+            document.head.appendChild(link);
+          }
+          link.href = src;
+        }
+
         function applyPortrait(src) {
           if (!src || !chrissPortraitImg || !chrissPortraitFallback) return;
           chrissPortraitImg.src = src;
           chrissPortraitImg.classList.remove('hidden');
           chrissPortraitFallback.classList.add('hidden');
+          updateTabFavicon(src);
         }
 
         const savedPortrait = safeStorage.get(PORTRAIT_STORAGE_KEY);
@@ -3688,8 +3814,24 @@
         const guestNameInput = document.getElementById('guestNameInput');
         const guestTagInput = document.getElementById('guestTagInput');
         const guestMessageInput = document.getElementById('guestMessageInput');
+        const guestMessageCounter = document.getElementById('guestMessageCounter');
+        const guestbookHeader = document.getElementById('guestbookHeader');
+        const guestbookCountLabel = document.getElementById('guestbookCountLabel');
         const guestbookList = document.getElementById('guestbookList');
+        const guestbookMoreWrap = document.getElementById('guestbookMoreWrap');
+        const guestbookMoreBtn = document.getElementById('guestbookMoreBtn');
         const submitNoteBtn = document.getElementById('submitNoteBtn');
+
+        const GUESTBOOK_PAGE_SIZE = 6;
+        let visibleGuestbookCount = GUESTBOOK_PAGE_SIZE;
+
+        if (guestMessageInput && guestMessageCounter) {
+          const updateCounter = () => {
+            guestMessageCounter.textContent = `${guestMessageInput.value.length} / 320`;
+          };
+          guestMessageInput.addEventListener('input', updateCounter);
+          updateCounter();
+        }
 
         let usingRemoteGuestbook = false;
         let userNotes = [];
@@ -3705,6 +3847,10 @@
           guestbookList.innerHTML = '';
 
           if (!userNotes.length) {
+            if (guestbookHeader) guestbookHeader.classList.add('hidden');
+            if (guestbookMoreWrap) guestbookMoreWrap.classList.add('hidden');
+            guestbookList.classList.add('mt-6');
+            guestbookList.classList.remove('mt-2');
             const empty = document.createElement('p');
             empty.className =
               'sm:col-span-2 text-center font-serif italic text-base text-ivoryMuted py-4';
@@ -3713,7 +3859,15 @@
             return;
           }
 
-          userNotes.forEach((note) => {
+          if (guestbookHeader && guestbookCountLabel) {
+            guestbookHeader.classList.remove('hidden');
+            guestbookCountLabel.textContent = `${userNotes.length} ${userNotes.length === 1 ? 'Wish' : 'Wishes'} for Chriss`;
+            guestbookList.classList.remove('mt-6');
+            guestbookList.classList.add('mt-2');
+          }
+
+          const notesToShow = userNotes.slice(0, visibleGuestbookCount);
+          notesToShow.forEach((note) => {
             const article = document.createElement('article');
             article.className =
               'rounded-xl bg-charcoalElevated border border-gold/30 p-4 sm:p-5 flex flex-col justify-between shadow-md';
@@ -3722,7 +3876,7 @@
                 <div class="flex items-start justify-between gap-2 mb-2">
                   <div>
                     <h4 class="font-display text-sm font-semibold tracking-wider uppercase text-gold">${escapeHtml(note.name)}</h4>
-                    ${note.tag ? `<span class="text-[10px] tracking-[0.18em] uppercase text-terracotta block mt-0.5">${escapeHtml(note.tag)}</span>` : ''}
+                    ${note.tag && note.tag !== 'Celebration Guest' ? `<span class="text-[10px] tracking-[0.18em] uppercase text-terracotta block mt-0.5">${escapeHtml(note.tag)}</span>` : ''}
                   </div>
                   <span class="text-gold/75 shrink-0" aria-hidden="true">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -3730,10 +3884,35 @@
                     </svg>
                   </span>
                 </div>
-                <p class="font-serif italic text-base sm:text-lg text-ivory leading-relaxed">“${escapeHtml(note.message)}”</p>
+                <p class="font-serif italic text-base sm:text-lg text-ivory leading-relaxed break-words">“${escapeHtml(note.message)}”</p>
               </div>
             `;
             guestbookList.appendChild(article);
+          });
+
+          if (guestbookMoreWrap && guestbookMoreBtn) {
+            if (userNotes.length > GUESTBOOK_PAGE_SIZE) {
+              guestbookMoreWrap.classList.remove('hidden');
+              const remaining = userNotes.length - visibleGuestbookCount;
+              if (remaining > 0) {
+                guestbookMoreBtn.textContent = `Show More Wishes (${remaining} more)`;
+              } else {
+                guestbookMoreBtn.textContent = 'Show Fewer Wishes';
+              }
+            } else {
+              guestbookMoreWrap.classList.add('hidden');
+            }
+          }
+        }
+
+        if (guestbookMoreBtn) {
+          guestbookMoreBtn.addEventListener('click', () => {
+            if (visibleGuestbookCount < userNotes.length) {
+              visibleGuestbookCount += GUESTBOOK_PAGE_SIZE;
+            } else {
+              visibleGuestbookCount = GUESTBOOK_PAGE_SIZE;
+            }
+            renderGuestbook();
           });
         }
 
@@ -3805,6 +3984,7 @@
               if (guestNameInput) guestNameInput.value = '';
               if (guestTagInput) guestTagInput.value = '';
               if (guestMessageInput) guestMessageInput.value = '';
+              if (guestMessageCounter) guestMessageCounter.textContent = '0 / 320';
 
               triggerToastCelebration(submitNoteBtn, `Note from ${name} posted & stamped for Chriss!`);
             } catch (err) {
@@ -3834,9 +4014,56 @@
         }
       }
 
+      function initStageCurtainReveal() {
+        const overlay = document.getElementById('stageCurtainOverlay');
+        if (!overlay) return;
+
+        const prefersReduced =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          overlay.classList.add('is-done');
+          return;
+        }
+
+        let finished = false;
+        let fadeTimer = null;
+        let doneTimer = null;
+
+        function finishReveal(immediate) {
+          if (finished) return;
+          finished = true;
+          clearTimeout(fadeTimer);
+          clearTimeout(doneTimer);
+          overlay.classList.add('is-fading');
+          doneTimer = setTimeout(() => {
+            overlay.classList.add('is-done');
+          }, immediate ? 220 : 480);
+        }
+
+        overlay.addEventListener('click', () => finishReveal(true));
+        overlay.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+            e.preventDefault();
+            finishReveal(true);
+          }
+        });
+
+        setTimeout(() => {
+          requestAnimationFrame(() => {
+            overlay.classList.add('is-opening');
+          });
+          fadeTimer = setTimeout(() => finishReveal(false), 1850);
+        }, 220);
+      }
+
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCelebrationPage);
+        document.addEventListener('DOMContentLoaded', () => {
+          initStageCurtainReveal();
+          initCelebrationPage();
+        });
       } else {
+        initStageCurtainReveal();
         initCelebrationPage();
       }
     })();

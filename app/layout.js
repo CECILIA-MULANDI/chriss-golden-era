@@ -1,6 +1,10 @@
 export const metadata = {
-  title: "Her Golden Era",
-  description: "A  Celebration for Chriss",
+  title: "Chriss",
+  description: "A Celebration for Chriss",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({ children }) {
