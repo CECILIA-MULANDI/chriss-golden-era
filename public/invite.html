@@ -111,13 +111,11 @@
     .parting-curtain-left {
       left: 0;
       border-right: 1px solid rgba(200, 150, 62, 0.35);
-      animation: curtainPartLeft 1.35s 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .parting-curtain-right {
       right: 0;
       border-left: 1px solid rgba(200, 150, 62, 0.35);
-      animation: curtainPartRight 1.35s 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* Full-Screen Pure Broadway Velvet Curtain Reveal (Mobile & Desktop) */
@@ -710,6 +708,7 @@
         transition: none !important;
       }
     }
+
     /* Gallery Hall: photos hung like an exhibition you scroll through */
     .gallery-hall {
       display: flex;
@@ -754,12 +753,10 @@
       width: 125%;
       height: 85%;
       transform: translateX(-50%);
-      background: radial-gradient(
-        ellipse 50% 60% at 50% 0%,
-        rgba(243, 233, 210, 0.16),
-        rgba(200, 150, 62, 0.06) 45%,
-        transparent 72%
-      );
+      background: radial-gradient(ellipse 50% 60% at 50% 0%,
+          rgba(243, 233, 210, 0.16),
+          rgba(200, 150, 62, 0.06) 45%,
+          transparent 72%);
       pointer-events: none;
       opacity: 0.75;
       transition: opacity 400ms ease;
@@ -775,6 +772,7 @@
         opacity: 0;
         transform: translateY(26px) rotateX(8deg) scale(0.96);
       }
+
       100% {
         opacity: 1;
         transform: translateY(0) rotateX(0deg) scale(1);
@@ -785,6 +783,7 @@
       .gallery-frame {
         animation: none !important;
       }
+
       .gallery-hall {
         scroll-behavior: auto;
       }
@@ -895,9 +894,11 @@
       0% {
         transform: scaleY(0.35) scaleX(0.92);
       }
+
       50% {
         transform: scaleY(1.15) scaleX(1.06);
       }
+
       100% {
         transform: scaleY(0.6) scaleX(0.96);
       }
@@ -907,6 +908,7 @@
       0% {
         transform: translate3d(0, 0, 0) rotate(-1.5deg) scale(1);
       }
+
       100% {
         transform: translate3d(0, -6px, 0) rotate(2deg) scale(1.03);
       }
@@ -916,6 +918,7 @@
       0% {
         transform: rotate(-10deg);
       }
+
       100% {
         transform: rotate(22deg);
       }
@@ -925,6 +928,7 @@
       0% {
         transform: rotate(10deg);
       }
+
       100% {
         transform: rotate(-22deg);
       }
@@ -935,9 +939,11 @@
         transform: translate3d(0, 6px, 0) scale(0.75) rotate(-8deg);
         opacity: 0;
       }
+
       25% {
         opacity: 1;
       }
+
       100% {
         transform: translate3d(6px, -24px, 0) scale(1.15) rotate(12deg);
         opacity: 0;
@@ -975,6 +981,7 @@
       0% {
         height: 3px;
       }
+
       100% {
         height: 12px;
       }
@@ -1034,9 +1041,12 @@
     }
 
     @keyframes cursorBlink {
-      0%, 100% {
+
+      0%,
+      100% {
         opacity: 1;
       }
+
       50% {
         opacity: 0;
       }
@@ -1180,10 +1190,12 @@
         transform: translate3d(-56%, 16px, -60px) scale(0.74) rotateY(20deg);
         opacity: 0.45;
       }
+
       .stage-slide[data-pos="right"] {
         transform: translate3d(56%, 16px, -60px) scale(0.74) rotateY(-20deg);
         opacity: 0.45;
       }
+
       .stage-slide[data-pos="far-left"],
       .stage-slide[data-pos="far-right"] {
         opacity: 0;
@@ -1200,6 +1212,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .nav-drawer,
       .hamburger-line,
       .turntable-disc,
@@ -1207,6 +1220,7 @@
       [data-character-card] {
         transition: none !important;
       }
+
       [data-character-card].is-speaking .toon-mouth-talk,
       [data-character-card].is-speaking .toon-bob,
       [data-character-card].is-speaking .toon-bob-alt,
@@ -1258,15 +1272,19 @@
       0% {
         transform: translate3d(0, 0, 0) rotate(-6deg);
       }
+
       28% {
         transform: translate3d(-4px, -6px, 0) rotate(-14deg);
       }
+
       42% {
         transform: translate3d(10px, -10px, 0) rotate(13deg);
       }
+
       56% {
         transform: translate3d(4px, -7px, 0) rotate(6deg);
       }
+
       100% {
         transform: translate3d(0, 0, 0) rotate(-6deg);
       }
@@ -1276,15 +1294,19 @@
       0% {
         transform: translate3d(0, 0, 0) rotate(6deg);
       }
+
       28% {
         transform: translate3d(4px, -6px, 0) rotate(14deg);
       }
+
       42% {
         transform: translate3d(-10px, -10px, 0) rotate(-13deg);
       }
+
       56% {
         transform: translate3d(-4px, -7px, 0) rotate(-6deg);
       }
+
       100% {
         transform: translate3d(0, 0, 0) rotate(6deg);
       }
@@ -1295,10 +1317,12 @@
         opacity: 0;
         transform: scale(0.3) rotate(0deg);
       }
+
       35% {
         opacity: 1;
         transform: scale(1.25) rotate(18deg);
       }
+
       100% {
         opacity: 0;
         transform: scale(1.6) rotate(40deg);
@@ -1322,9 +1346,11 @@
         transform: translateY(8px);
         opacity: 0;
       }
+
       30% {
         opacity: 0.9;
       }
+
       100% {
         transform: translateY(-16px);
         opacity: 0;
@@ -1375,21 +1401,25 @@
       <!-- Mobile Collapsible Playbill Drawer -->
       <div id="mobileNavDrawer" class="nav-drawer md:hidden" aria-hidden="true">
         <div class="nav-drawer-inner">
-          <div class="mt-3 pt-3 pb-2 border-t border-gold/20 flex flex-col gap-1 font-display text-xs tracking-[0.2em] uppercase">
+          <div
+            class="mt-3 pt-3 pb-2 border-t border-gold/20 flex flex-col gap-1 font-display text-xs tracking-[0.2em] uppercase">
             <a href="#overture" data-nav-link
               class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
               <span>Overture</span>
-              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted">Countdown &amp; Halo</span>
+              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted">Countdown &amp;
+                Halo</span>
             </a>
             <a href="#act-1" data-nav-link
               class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-ivoryMuted hover:text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
               <span>Act I</span>
-              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">The Invitation</span>
+              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">The
+                Invitation</span>
             </a>
             <a href="#cast" data-nav-link
               class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-ivoryMuted hover:text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
               <span>The Cast</span>
-              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">Talking Characters</span>
+              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">Talking
+                Characters</span>
             </a>
             <a href="#act-2" data-nav-link
               class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-ivoryMuted hover:text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
@@ -1399,12 +1429,20 @@
             <a href="#act-3" data-nav-link
               class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-ivoryMuted hover:text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
               <span>Act III</span>
-              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">BYOB &amp; Afterparty</span>
+              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">BYOB &amp;
+                Afterparty</span>
             </a>
             <a href="#act-4" data-nav-link
               class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-ivoryMuted hover:text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
               <span>Act IV · Gallery</span>
-              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">Chriss on Stage</span>
+              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">Chriss on
+                Stage</span>
+            </a>
+            <a href="#wishlist" data-nav-link
+              class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-ivoryMuted hover:text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
+              <span>Wishlist</span>
+              <span class="font-serif italic normal-case tracking-normal text-xs text-ivoryMuted/80">Chriss'
+                Wishlist</span>
             </a>
             <a href="#finale" data-nav-link
               class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-ivoryMuted hover:text-gold hover:bg-charcoalElevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
@@ -1417,20 +1455,35 @@
 
       <!-- Desktop Playbill Bar -->
       <div
-        class="hidden md:flex items-center justify-center gap-4 lg:gap-5 text-sm font-display tracking-[0.18em] uppercase">
-        <a href="#overture" data-nav-link class="text-gold hover:text-goldLight transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Overture</a>
+        class="hidden md:flex items-center justify-center gap-3 lg:gap-4 text-xs lg:text-sm font-display tracking-[0.16em] uppercase whitespace-nowrap">
+        <a href="#overture" data-nav-link
+          class="text-gold hover:text-goldLight transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Overture</a>
         <span class="text-gold/30" aria-hidden="true">·</span>
-        <a href="#act-1" data-nav-link class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Act I</a>
+        <a href="#act-1" data-nav-link
+          class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Act
+          I</a>
         <span class="text-gold/30" aria-hidden="true">·</span>
-        <a href="#cast" data-nav-link class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">The Cast</a>
+        <a href="#cast" data-nav-link
+          class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">The
+          Cast</a>
         <span class="text-gold/30" aria-hidden="true">·</span>
-        <a href="#act-2" data-nav-link class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Act II</a>
+        <a href="#act-2" data-nav-link
+          class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Act
+          II</a>
         <span class="text-gold/30" aria-hidden="true">·</span>
-        <a href="#act-3" data-nav-link class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Act III</a>
+        <a href="#act-3" data-nav-link
+          class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Act
+          III</a>
         <span class="text-gold/30" aria-hidden="true">·</span>
-        <a href="#act-4" data-nav-link class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Gallery</a>
+        <a href="#act-4" data-nav-link
+          class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Gallery</a>
         <span class="text-gold/30" aria-hidden="true">·</span>
-        <a href="#finale" data-nav-link class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Finale · Toast</a>
+        <a href="#wishlist" data-nav-link
+          class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Wishlist</a>
+        <span class="text-gold/30" aria-hidden="true">·</span>
+        <a href="#finale" data-nav-link
+          class="text-ivoryMuted hover:text-gold transition-colors py-2 px-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">Finale
+          · Toast</a>
       </div>
     </div>
   </nav>
@@ -1746,8 +1799,10 @@
                   <circle cx="72" cy="68" r="2.6" fill="#0A0A0A" />
                   <circle cx="88" cy="68" r="2.6" fill="#0A0A0A" />
                 </g>
-                <path d="M74 78 Q80 83 87 77" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" class="toon-mouth-idle" />
-                <ellipse cx="80" cy="79" rx="5.5" ry="4.5" fill="#1E0E08" stroke="#F3E9D2" stroke-width="0.9" class="toon-mouth-talk" />
+                <path d="M74 78 Q80 83 87 77" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"
+                  class="toon-mouth-idle" />
+                <ellipse cx="80" cy="79" rx="5.5" ry="4.5" fill="#1E0E08" stroke="#F3E9D2" stroke-width="0.9"
+                  class="toon-mouth-talk" />
               </g>
               <!-- Waving Quill Hand -->
               <g class="toon-wave-right">
@@ -1768,7 +1823,8 @@
           <p class="mt-2.5 font-serif italic text-sm text-ivoryMuted group-hover:text-ivory transition-colors">
             “I wrote my way into the golden spotlight, and Chriss is writing her boldest era yet!”
           </p>
-          <span data-speak-badge class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
+          <span data-speak-badge
+            class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
             <span>Tap to Speak</span>
           </span>
         </button>
@@ -1806,8 +1862,10 @@
                   <circle cx="72" cy="68" r="2.5" fill="#0A0A0A" />
                   <circle cx="88" cy="68" r="2.5" fill="#0A0A0A" />
                 </g>
-                <path d="M75 77 Q80 82 85 77" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" class="toon-mouth-idle" />
-                <ellipse cx="80" cy="78" rx="5" ry="4" fill="#3B1016" stroke="#E5BC6A" stroke-width="0.9" class="toon-mouth-talk" />
+                <path d="M75 77 Q80 82 85 77" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"
+                  class="toon-mouth-idle" />
+                <ellipse cx="80" cy="78" rx="5" ry="4" fill="#3B1016" stroke="#E5BC6A" stroke-width="0.9"
+                  class="toon-mouth-talk" />
               </g>
               <!-- Waving Lace Fan -->
               <g class="toon-wave-left">
@@ -1827,7 +1885,8 @@
           <p class="mt-2.5 font-serif italic text-sm text-ivoryMuted group-hover:text-ivory transition-colors">
             “Even Mount Olympus takes notes on African Elegance, go wild, darling!”
           </p>
-          <span data-speak-badge class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
+          <span data-speak-badge
+            class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
             <span>Tap to Speak</span>
           </span>
         </button>
@@ -1860,8 +1919,10 @@
                   <circle cx="72" cy="68" r="2.5" fill="#0A0A0A" />
                   <circle cx="88" cy="68" r="2.5" fill="#0A0A0A" />
                 </g>
-                <path d="M73 77 Q80 84 87 77" fill="none" stroke="#F3E9D2" stroke-width="2" stroke-linecap="round" class="toon-mouth-idle" />
-                <ellipse cx="80" cy="79" rx="5.5" ry="4.5" fill="#180A08" stroke="#F3E9D2" stroke-width="1" class="toon-mouth-talk" />
+                <path d="M73 77 Q80 84 87 77" fill="none" stroke="#F3E9D2" stroke-width="2" stroke-linecap="round"
+                  class="toon-mouth-idle" />
+                <ellipse cx="80" cy="79" rx="5.5" ry="4.5" fill="#180A08" stroke="#F3E9D2" stroke-width="1"
+                  class="toon-mouth-talk" />
               </g>
               <!-- Raised Golden Goblet -->
               <g class="toon-wave-right">
@@ -1882,7 +1943,8 @@
           <p class="mt-2.5 font-serif italic text-sm text-ivoryMuted group-hover:text-ivory transition-colors">
             “Pre-game shots first, BYOB on the table, and we’re in the room where it happens!”
           </p>
-          <span data-speak-badge class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
+          <span data-speak-badge
+            class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
             <span>Tap to Speak</span>
           </span>
         </button>
@@ -1917,8 +1979,10 @@
                   <circle cx="72" cy="71" r="2.5" fill="#F3E9D2" />
                   <circle cx="88" cy="71" r="2.5" fill="#F3E9D2" />
                 </g>
-                <path d="M74 80 Q80 85 86 80" fill="none" stroke="#E5BC6A" stroke-width="2" stroke-linecap="round" class="toon-mouth-idle" />
-                <ellipse cx="80" cy="81" rx="6" ry="4.5" fill="#180A08" stroke="#E5BC6A" stroke-width="1" class="toon-mouth-talk" />
+                <path d="M74 80 Q80 85 86 80" fill="none" stroke="#E5BC6A" stroke-width="2" stroke-linecap="round"
+                  class="toon-mouth-idle" />
+                <ellipse cx="80" cy="81" rx="6" ry="4.5" fill="#180A08" stroke="#E5BC6A" stroke-width="1"
+                  class="toon-mouth-talk" />
               </g>
               <!-- Flexed Arm -->
               <g class="toon-wave-left">
@@ -1938,7 +2002,8 @@
           <p class="mt-2.5 font-serif italic text-sm text-ivoryMuted group-hover:text-ivory transition-colors">
             “Thunderous hype from Lavington to the club afterparty, Chriss runs this!”
           </p>
-          <span data-speak-badge class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
+          <span data-speak-badge
+            class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-[10px] font-display tracking-[0.2em] uppercase text-gold">
             <span>Tap to Speak</span>
           </span>
         </button>
@@ -1969,7 +2034,8 @@
 
         <!-- Aphrodite Cartoon Cameo Peeking Over Stage Card (Tap to Speak!) -->
         <div class="flex flex-col items-center justify-center mb-4">
-          <button type="button" data-character-card data-character-id="aphrodite-cameo" data-character-name="Aphrodite Cameo"
+          <button type="button" data-character-card data-character-id="aphrodite-cameo"
+            data-character-name="Aphrodite Cameo"
             data-quote="“Go wild, darling! Show up in your boldest African elegance and steal the spotlight!”"
             aria-pressed="false"
             class="group inline-flex flex-col items-center rounded-2xl px-4 py-2 border border-transparent hover:border-gold/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
@@ -1983,14 +2049,17 @@
                 <circle cx="49" cy="34" r="2" fill="#0A0A0A" />
                 <circle cx="61" cy="34" r="2" fill="#0A0A0A" />
               </g>
-              <path d="M51 41 Q55 45 59 41" fill="none" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round" class="toon-mouth-idle" />
-              <ellipse cx="55" cy="42" rx="4" ry="3.2" fill="#3B1016" stroke="#E5BC6A" stroke-width="0.8" class="toon-mouth-talk" />
+              <path d="M51 41 Q55 45 59 41" fill="none" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round"
+                class="toon-mouth-idle" />
+              <ellipse cx="55" cy="42" rx="4" ry="3.2" fill="#3B1016" stroke="#E5BC6A" stroke-width="0.8"
+                class="toon-mouth-talk" />
               <g class="toon-wave-right">
                 <path d="M74 52 L94 36" stroke="#E5BC6A" stroke-width="3" stroke-linecap="round" />
                 <path d="M86 24 Q102 18 106 34 Z" fill="#E5BC6A" />
               </g>
             </svg>
-            <span data-speak-badge class="inline-flex items-center gap-1.5 text-[10px] font-display tracking-[0.22em] uppercase text-goldLight">
+            <span data-speak-badge
+              class="inline-flex items-center gap-1.5 text-[10px] font-display tracking-[0.22em] uppercase text-goldLight">
               <span>Aphrodite Cameo · Tap to Hear</span>
             </span>
           </button>
@@ -2034,7 +2103,8 @@
       <div class="playbill-card playbill-double-frame rounded-2xl p-7 sm:p-11 text-center">
         <!-- Dionysus Cartoon Cameo (Tap to Speak!) -->
         <div class="flex flex-col items-center justify-center mb-3">
-          <button type="button" data-character-card data-character-id="dionysus-cameo" data-character-name="Dionysus Cameo"
+          <button type="button" data-character-card data-character-id="dionysus-cameo"
+            data-character-name="Dionysus Cameo"
             data-quote="“Pour the pre-game shots, bring your favorite bottle, and let the night unfold!”"
             aria-pressed="false"
             class="group inline-flex flex-col items-center rounded-2xl px-4 py-2 border border-transparent hover:border-gold/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
@@ -2048,14 +2118,17 @@
                 <circle cx="49" cy="34" r="2" fill="#0A0A0A" />
                 <circle cx="61" cy="34" r="2" fill="#0A0A0A" />
               </g>
-              <path d="M50 41 Q55 46 60 41" fill="none" stroke="#F3E9D2" stroke-width="1.8" stroke-linecap="round" class="toon-mouth-idle" />
-              <ellipse cx="55" cy="42" rx="4.2" ry="3.4" fill="#180A08" stroke="#F3E9D2" stroke-width="0.9" class="toon-mouth-talk" />
+              <path d="M50 41 Q55 46 60 41" fill="none" stroke="#F3E9D2" stroke-width="1.8" stroke-linecap="round"
+                class="toon-mouth-idle" />
+              <ellipse cx="55" cy="42" rx="4.2" ry="3.4" fill="#180A08" stroke="#F3E9D2" stroke-width="0.9"
+                class="toon-mouth-talk" />
               <g class="toon-wave-right">
                 <path d="M74 52 L92 38" stroke="#8D5534" stroke-width="4" stroke-linecap="round" />
                 <path d="M88 24 L102 24 L99 35 L91 35 Z" fill="#E5BC6A" />
               </g>
             </svg>
-            <span data-speak-badge class="inline-flex items-center gap-1.5 text-[10px] font-display tracking-[0.22em] uppercase text-goldLight">
+            <span data-speak-badge
+              class="inline-flex items-center gap-1.5 text-[10px] font-display tracking-[0.22em] uppercase text-goldLight">
               <span>Dionysus Cameo · Tap to Hear</span>
             </span>
           </button>
@@ -2098,14 +2171,16 @@
 
     <div class="relative z-10 max-w-5xl mx-auto">
       <div class="text-center mb-9">
-        <span class="font-display text-xs tracking-[0.3em] uppercase text-gold block">Act IV · Who Tells Your Story</span>
+        <span class="font-display text-xs tracking-[0.3em] uppercase text-gold block">Act IV · Who Tells Your
+          Story</span>
         <h2
           class="mt-1.5 font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.06em] uppercase text-ivory">
           Chriss on the Golden Stage
         </h2>
         <div class="mt-3 mx-auto w-32 meander-strip" aria-hidden="true"></div>
         <p class="mt-4 font-serif italic text-lg sm:text-xl text-ivoryMuted max-w-2xl mx-auto">
-          Step onto the revolving turntable — a Hamilton-inspired spotlight showcase celebrating Chriss’s favorite moments now and the memories we’re about to make.
+          Step onto the revolving turntable — a Hamilton-inspired spotlight showcase celebrating Chriss’s favorite
+          moments now and the memories we’re about to make.
         </p>
       </div>
 
@@ -2121,7 +2196,8 @@
             <svg class="w-3.5 h-3.5 text-gold" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
             </svg>
-            <span id="stageSceneBadge" class="font-display text-[10px] sm:text-xs tracking-[0.22em] uppercase text-gold">
+            <span id="stageSceneBadge"
+              class="font-display text-[10px] sm:text-xs tracking-[0.22em] uppercase text-gold">
               Scene I of IV · Revolving Stage
             </span>
           </div>
@@ -2129,7 +2205,8 @@
           <div class="flex items-center gap-2">
             <button type="button" id="addChrissPhotosBtn"
               class="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-charcoalElevated border border-gold/55 text-gold hover:bg-gold hover:text-obsidian font-display text-[11px] tracking-[0.16em] uppercase transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
               </svg>
               <span>Add Chriss’s Photos</span>
@@ -2152,7 +2229,8 @@
 
         <!-- Active Scene Caption Plaque -->
         <div class="relative z-10 mt-2 text-center max-w-xl mx-auto px-2">
-          <p id="stageActiveTitle" class="font-display text-sm sm:text-base font-bold tracking-[0.18em] uppercase text-goldLight"></p>
+          <p id="stageActiveTitle"
+            class="font-display text-sm sm:text-base font-bold tracking-[0.18em] uppercase text-goldLight"></p>
           <p id="stageActiveCaption" class="mt-1 font-serif italic text-base sm:text-lg text-ivory"></p>
         </div>
 
@@ -2160,7 +2238,8 @@
         <div class="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <button type="button" id="stagePrevBtn" aria-label="Turn stage to previous photo"
             class="w-11 h-11 rounded-full bg-obsidian/90 border border-gold/50 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
@@ -2173,15 +2252,18 @@
 
           <button type="button" id="stageRewindBtn" title="Satisfied-style turntable rewind"
             class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-terracotta/25 border border-terracotta text-ivory hover:bg-terracotta font-display text-[11px] tracking-[0.16em] uppercase transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
-            <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" />
+            <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" />
             </svg>
             <span>Rewind</span>
           </button>
 
           <button type="button" id="stageNextBtn" aria-label="Turn stage to next photo"
             class="w-11 h-11 rounded-full bg-obsidian/90 border border-gold/50 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
           </button>
@@ -2196,7 +2278,8 @@
       <div class="playbill-card rounded-2xl p-6 sm:p-8 text-center border-2 border-dashed border-gold/45">
         <div
           class="mx-auto w-12 h-12 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold mb-3">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+            aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
           </svg>
@@ -2212,7 +2295,8 @@
         <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
           <a href="https://photos.app.goo.gl/zcZL7xN4TU3oQbWm8" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-charcoalElevated border border-gold/60 text-gold hover:bg-gold hover:text-obsidian font-display text-xs tracking-[0.16em] uppercase transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
             </svg>
@@ -2221,7 +2305,8 @@
 
           <a href="https://photos.app.goo.gl/zcZL7xN4TU3oQbWm8" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-gradient-to-r from-goldDark via-gold to-goldLight text-obsidian font-display font-bold text-xs tracking-[0.16em] uppercase shadow-[0_10px_28px_-6px_rgba(200,150,62,0.45)] hover:brightness-110 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
             </svg>
@@ -2231,6 +2316,169 @@
       </div>
     </div>
   </section>
+
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="meander-strip" aria-hidden="true"></div>
+  </div>
+
+  <!-- =====================================================================
+       6B. SEALED GOLDEN ENVELOPE CARD: CHRISS' WISHLIST
+  ===================================================================== -->
+  <section id="wishlist" class="scroll-mt-20 relative py-12 sm:py-16 px-4 sm:px-6 overflow-hidden">
+    <div class="relative z-10 max-w-xl mx-auto">
+      <button type="button" id="openWishlistBtn" aria-haspopup="dialog" aria-controls="wishlistModal"
+        class="group w-full text-left playbill-card playbill-double-frame rounded-2xl relative overflow-hidden p-6 sm:p-8 transition-all duration-300 hover:border-goldLight hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgba(200,150,62,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight cursor-pointer">
+        <!-- Envelope Triangular Flap Accent -->
+        <svg
+          class="pointer-events-none absolute top-0 left-0 right-0 w-full h-16 sm:h-20 opacity-45 group-hover:opacity-70 transition-opacity"
+          viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L300 78 L600 0" fill="rgba(200,150,62,0.07)" stroke="rgba(229,188,106,0.55)"
+            stroke-width="1.5" />
+        </svg>
+
+        <div class="relative z-10 flex flex-col items-center text-center pt-4">
+          <!-- Embossed Gold Wax Seal -->
+          <div
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-goldLight via-gold to-goldDark border-2 border-goldLight/90 flex items-center justify-center shadow-[0_0_28px_rgba(200,150,62,0.45)] group-hover:scale-105 transition-transform duration-300">
+            <div
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-obsidian/35 flex items-center justify-center">
+              <span class="font-display text-lg sm:text-xl font-bold text-obsidian tracking-wider">C</span>
+            </div>
+          </div>
+
+          <h2 class="mt-4 font-display text-2xl sm:text-3xl font-semibold tracking-[0.06em] uppercase text-ivory">
+            Chriss' Wishlist
+          </h2>
+          <p class="mt-2 font-sans text-sm sm:text-base text-ivory/85 max-w-md">
+            Looking for gift ideas? Break the golden seal to peek at Chriss' wishlist &amp; sizes.
+          </p>
+
+          <span
+            class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoalElevated border border-gold/60 text-gold group-hover:bg-gold group-hover:text-obsidian font-display text-xs tracking-[0.2em] uppercase font-semibold transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21.75 9v.906a2.25 2.25 0 01-1.183 1.981l-6.478 3.488M2.25 9v.906a2.25 2.25 0 001.183 1.981l6.478 3.488m8.839 2.51l-4.66-2.51m0 0l-1.023-.55a2.25 2.25 0 00-2.134 0l-1.022.55m0 0l-4.661 2.51m16.5 1.615a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V8.844a2.25 2.25 0 011.183-1.98l7.5-4.04a2.25 2.25 0 012.134 0l7.5 4.04a2.25 2.25 0 011.183 1.98V19.5z" />
+            </svg>
+            <span>Open Wishlist</span>
+          </span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Playbill Wishlist Modal -->
+  <div id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle"
+    class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center">
+    <div id="wishlistModalPanel"
+      class="playbill-card playbill-double-frame rounded-2xl w-full max-w-lg max-h-[86dvh] flex flex-col overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
+      <!-- Sticky Modal Header -->
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-gold/25 bg-charcoal/95">
+        <h3 id="wishlistModalTitle"
+          class="font-display text-xl sm:text-2xl font-semibold tracking-[0.05em] uppercase text-ivory">
+          Chriss' Wishlist
+        </h3>
+        <button type="button" id="closeWishlistBtn" aria-label="Close wishlist"
+          class="w-9 h-9 rounded-full bg-obsidian border border-gold/40 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable 15-Item Program List -->
+      <div class="overflow-y-auto px-5 sm:px-6 py-4 space-y-2.5">
+        <ol class="divide-y divide-gold/15 text-left">
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">01</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Jokajok bag / voucher</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">02</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Nothing Airpods</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">03</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Nothing Watch</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">04</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Plushies</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">05</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Flower vases</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">06</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Perfume</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">07</span>
+            <div>
+              <span class="font-display text-sm text-ivory tracking-wide">Laptop skin</span>
+              <span class="block font-sans text-xs sm:text-sm text-ivory/80 mt-0.5 leading-relaxed">Laptop model is
+                MacBook M5 Pro</span>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">08</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Laptop cover</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">09</span>
+            <div>
+              <span class="font-display text-sm text-ivory tracking-wide">Trinkets &amp; hair accessories</span>
+              <span class="block font-sans text-xs sm:text-sm text-ivory/80 mt-0.5 leading-relaxed">None specific</span>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">10</span>
+            <div>
+              <span class="font-display text-sm text-ivory tracking-wide">Jewellery — particularly necklaces</span>
+              <span class="block font-sans text-xs sm:text-sm text-ivory/80 mt-0.5 leading-relaxed">Preferably sort of
+                weighty ones, gold</span>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">11</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Afro-themed people colouring book</span>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">12</span>
+            <div>
+              <span class="font-display text-sm text-ivory tracking-wide">Crayons, painting equipment &amp; painting
+                easel</span>
+              <span class="block font-sans text-xs sm:text-sm text-ivory/80 mt-0.5 leading-relaxed">Paint, paintbrushes,
+                etc.</span>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">13</span>
+            <div><span class="font-display text-sm text-ivory tracking-wide">Lip gloss</span></div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">14</span>
+            <div>
+              <span class="font-display text-sm text-ivory tracking-wide">Heels <span
+                  class="text-goldLight text-xs">(Size 41)</span></span>
+              <span class="block font-sans text-xs sm:text-sm text-ivory/80 mt-0.5 leading-relaxed">Cheetah print, nice
+                comfortable official closed heels, or party ones</span>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-baseline gap-3">
+            <span class="font-display text-xs text-gold tracking-widest shrink-0">15</span>
+            <div>
+              <span class="font-display text-sm text-ivory tracking-wide">Sneakers <span
+                  class="text-goldLight text-xs">(Size 40/41)</span></span>
+              <span class="block font-sans text-xs sm:text-sm text-ivory/80 mt-0.5 leading-relaxed">e.g. Vans</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
 
   <div class="max-w-4xl mx-auto px-4">
     <div class="meander-strip" aria-hidden="true"></div>
@@ -2266,7 +2514,8 @@
 
         <!-- King George III Royal Cameo (Tap to Speak!) -->
         <div class="mt-5 flex flex-col items-center justify-center">
-          <button type="button" data-character-card data-character-id="king-george" data-character-name="King George III"
+          <button type="button" data-character-card data-character-id="king-george"
+            data-character-name="King George III"
             data-quote="“Long live her Golden Era! Raise your glasses, or I shall send a fully armed battalion to remind you of my love!”"
             aria-pressed="false"
             class="group inline-flex flex-col items-center rounded-2xl px-4 py-2 border border-transparent hover:border-gold/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-goldLight">
@@ -2285,10 +2534,13 @@
                 <circle cx="52" cy="34" r="2" fill="#0A0A0A" />
                 <circle cx="64" cy="34" r="2" fill="#0A0A0A" />
               </g>
-              <path d="M53 41 Q58 45 63 41" fill="none" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round" class="toon-mouth-idle" />
-              <ellipse cx="58" cy="42" rx="4" ry="3.2" fill="#2A0E0C" stroke="#F3E9D2" stroke-width="0.8" class="toon-mouth-talk" />
+              <path d="M53 41 Q58 45 63 41" fill="none" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round"
+                class="toon-mouth-idle" />
+              <ellipse cx="58" cy="42" rx="4" ry="3.2" fill="#2A0E0C" stroke="#F3E9D2" stroke-width="0.8"
+                class="toon-mouth-talk" />
             </svg>
-            <span data-speak-badge class="inline-flex items-center gap-1.5 text-[10px] font-display tracking-[0.22em] uppercase text-goldLight">
+            <span data-speak-badge
+              class="inline-flex items-center gap-1.5 text-[10px] font-display tracking-[0.22em] uppercase text-goldLight">
               <span>King George III Cameo · Tap to Hear</span>
             </span>
           </button>
@@ -2329,8 +2581,8 @@
               <!-- Left Champagne Flute -->
               <g class="toast-flute-left" style="transform: rotate(-6deg);">
                 <!-- Glass Bowl -->
-                <path d="M40 24 L62 24 L59 58 C58 68, 54 73, 51 73 C48 73, 44 68, 43 58 Z"
-                  fill="rgba(243,233,210,0.08)" stroke="#F3E9D2" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M40 24 L62 24 L59 58 C58 68, 54 73, 51 73 C48 73, 44 68, 43 58 Z" fill="rgba(243,233,210,0.08)"
+                  stroke="#F3E9D2" stroke-width="1.8" stroke-linejoin="round" />
                 <!-- Champagne Liquid -->
                 <path d="M42.5 40 L59.5 40 L58 58 C57 66, 54 70, 51 70 C48 70, 45 66, 44 58 Z"
                   fill="url(#champagneGold)" />
@@ -2338,10 +2590,12 @@
                 <circle cx="49" cy="56" r="1.4" fill="#FFF8E1" class="toast-bubble" />
                 <circle cx="53" cy="60" r="1.1" fill="#FFF8E1" class="toast-bubble toast-bubble-2" />
                 <!-- Glass Rim Shine -->
-                <line x1="45" y1="29" x2="46.5" y2="54" stroke="#FFF8E1" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+                <line x1="45" y1="29" x2="46.5" y2="54" stroke="#FFF8E1" stroke-opacity="0.45" stroke-width="1.4"
+                  stroke-linecap="round" />
                 <!-- Stem & Base -->
                 <line x1="51" y1="73" x2="51" y2="100" stroke="#E5BC6A" stroke-width="2" stroke-linecap="round" />
-                <ellipse cx="51" cy="102" rx="12" ry="3.2" fill="rgba(200,150,62,0.25)" stroke="#E5BC6A" stroke-width="1.6" />
+                <ellipse cx="51" cy="102" rx="12" ry="3.2" fill="rgba(200,150,62,0.25)" stroke="#E5BC6A"
+                  stroke-width="1.6" />
               </g>
 
               <!-- Right Champagne Flute -->
@@ -2356,10 +2610,12 @@
                 <circle cx="107" cy="58" r="1.4" fill="#FFF8E1" class="toast-bubble toast-bubble-2" />
                 <circle cx="111" cy="54" r="1.1" fill="#FFF8E1" class="toast-bubble toast-bubble-3" />
                 <!-- Glass Rim Shine -->
-                <line x1="115" y1="29" x2="113.5" y2="54" stroke="#FFF8E1" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+                <line x1="115" y1="29" x2="113.5" y2="54" stroke="#FFF8E1" stroke-opacity="0.45" stroke-width="1.4"
+                  stroke-linecap="round" />
                 <!-- Stem & Base -->
                 <line x1="109" y1="73" x2="109" y2="100" stroke="#E5BC6A" stroke-width="2" stroke-linecap="round" />
-                <ellipse cx="109" cy="102" rx="12" ry="3.2" fill="rgba(200,150,62,0.25)" stroke="#E5BC6A" stroke-width="1.6" />
+                <ellipse cx="109" cy="102" rx="12" ry="3.2" fill="rgba(200,150,62,0.25)" stroke="#E5BC6A"
+                  stroke-width="1.6" />
               </g>
             </svg>
           </div>
@@ -2398,8 +2654,7 @@
                 class="block font-display text-[11px] tracking-[0.22em] uppercase text-gold mb-2">
                 Your Name
               </label>
-              <input type="text" id="guestNameInput" required maxlength="50"
-                placeholder="e.g., Wanjiku, Tobi, Amina..."
+              <input type="text" id="guestNameInput" required maxlength="50" placeholder="e.g., Wanjiku, Tobi, Amina..."
                 class="w-full px-4 py-3 rounded-xl bg-charcoal border border-gold/25 text-sm sm:text-base text-ivory placeholder:text-ivoryMuted/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 transition-colors" />
             </div>
 
@@ -2434,8 +2689,7 @@
           </form>
 
           <div id="guestbookHeader" class="hidden mt-8 mb-3 flex items-center justify-between gap-2 px-1">
-            <span id="guestbookCountLabel"
-              class="font-display text-xs tracking-[0.22em] uppercase text-gold"></span>
+            <span id="guestbookCountLabel" class="font-display text-xs tracking-[0.22em] uppercase text-gold"></span>
             <span class="text-[11px] tracking-[0.16em] uppercase text-ivoryMuted/70">Newest First</span>
           </div>
 
@@ -2604,7 +2858,7 @@
         }
 
         // Highlight active section in desktop & mobile nav
-        const trackedIds = ['overture', 'act-1', 'cast', 'act-2', 'act-3', 'act-4', 'finale'];
+        const trackedIds = ['overture', 'act-1', 'cast', 'act-2', 'act-3', 'act-4', 'wishlist', 'finale'];
         const trackedSections = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
         if ('IntersectionObserver' in window && trackedSections.length) {
           const sectionObserver = new IntersectionObserver(
@@ -3808,7 +4062,40 @@
           });
         }
 
-        /* 9. Guestbook Notes with Role Tags & Persistent Notes */
+        /* 9. Sealed Golden Envelope Wishlist Modal */
+        const openWishlistBtn = document.getElementById('openWishlistBtn');
+        const closeWishlistBtn = document.getElementById('closeWishlistBtn');
+        const wishlistModal = document.getElementById('wishlistModal');
+
+        function setWishlistModalOpen(open) {
+          if (!wishlistModal) return;
+          wishlistModal.classList.toggle('hidden', !open);
+          document.body.style.overflow = open ? 'hidden' : '';
+          if (open && closeWishlistBtn) {
+            closeWishlistBtn.focus();
+          } else if (!open && openWishlistBtn) {
+            openWishlistBtn.focus();
+          }
+        }
+
+        if (openWishlistBtn && wishlistModal) {
+          openWishlistBtn.addEventListener('click', () => setWishlistModalOpen(true));
+        }
+        if (closeWishlistBtn) {
+          closeWishlistBtn.addEventListener('click', () => setWishlistModalOpen(false));
+        }
+        if (wishlistModal) {
+          wishlistModal.addEventListener('click', (e) => {
+            if (e.target === wishlistModal) setWishlistModalOpen(false);
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !wishlistModal.classList.contains('hidden')) {
+              setWishlistModalOpen(false);
+            }
+          });
+        }
+
+        /* 10. Guestbook Notes with Role Tags & Persistent Notes */
         const GUESTBOOK_STORAGE_KEY = 'her_golden_era_guestbook_v3';
         const guestbookForm = document.getElementById('guestbookForm');
         const guestNameInput = document.getElementById('guestNameInput');
